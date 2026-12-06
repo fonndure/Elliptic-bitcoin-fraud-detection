@@ -1,0 +1,6 @@
+типология,n (тест),recall: Random Forest,recall: правила
+ponzi,10,1.0,0.9
+scam_collector,49,0.98,0.571
+peel_chain,90,0.844,0.544
+layering_cycle,7,1.0,1.0
+mixer_split,134,0.903,0.216

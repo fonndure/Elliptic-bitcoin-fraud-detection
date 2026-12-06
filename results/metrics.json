@@ -1,0 +1,258 @@
+{
+ "stats": {
+  "wallets": 14335,
+  "edges": 93097,
+  "known": 7486,
+  "illicit_known": 896,
+  "licit_known": 6590,
+  "illicit_share_known": 0.11969008816457387
+ },
+ "typ_known": {
+  "peel_chain": 315,
+  "mixer_split": 266,
+  "scam_collector": 145,
+  "none": 73,
+  "ponzi": 52,
+  "layering_cycle": 45
+ },
+ "split": {
+  "train": {
+   "кошельков": 4589.0,
+   "мошеннических": 497.0,
+   "доля, %": 10.8
+  },
+  "val": {
+   "кошельков": 773.0,
+   "мошеннических": 107.0,
+   "доля, %": 13.8
+  },
+  "test": {
+   "кошельков": 2124.0,
+   "мошеннических": 292.0,
+   "доля, %": 13.7
+  }
+ },
+ "models": {
+  "Экспертные правила": {
+   "precision": 0.667,
+   "recall": 0.377,
+   "f1": 0.481,
+   "pr_auc": 0.337,
+   "roc_auc": 0.673
+  },
+  "Isolation Forest (без учителя)": {
+   "precision": 0.247,
+   "recall": 0.366,
+   "f1": 0.295,
+   "pr_auc": 0.309,
+   "roc_auc": 0.654
+  },
+  "Логистическая регрессия": {
+   "precision": 0.814,
+   "recall": 0.733,
+   "f1": 0.771,
+   "pr_auc": 0.801,
+   "roc_auc": 0.941
+  },
+  "Random Forest": {
+   "precision": 0.911,
+   "recall": 0.839,
+   "f1": 0.873,
+   "pr_auc": 0.872,
+   "roc_auc": 0.957
+  },
+  "Градиентный бустинг": {
+   "precision": 0.885,
+   "recall": 0.894,
+   "f1": 0.889,
+   "pr_auc": 0.871,
+   "roc_auc": 0.955
+  }
+ },
+ "ablation": {
+  "L (локальные) | Random Forest": {
+   "precision": 0.8371040723981901,
+   "recall": 0.6335616438356164,
+   "f1": 0.7212475633528265,
+   "pr_auc": 0.8048322880336813
+  },
+  "L (локальные) | Градиентный бустинг": {
+   "precision": 0.8771186440677966,
+   "recall": 0.708904109589041,
+   "f1": 0.7840909090909091,
+   "pr_auc": 0.8297285156799129
+  },
+  "L+G (+графовые) | Random Forest": {
+   "precision": 0.8676470588235294,
+   "recall": 0.8082191780821918,
+   "f1": 0.8368794326241135,
+   "pr_auc": 0.8577752580154082
+  },
+  "L+G (+графовые) | Градиентный бустинг": {
+   "precision": 0.8645833333333334,
+   "recall": 0.8527397260273972,
+   "f1": 0.8586206896551725,
+   "pr_auc": 0.8543585395990883
+  },
+  "L+G+N (+соседи) | Random Forest": {
+   "precision": 0.9107806691449815,
+   "recall": 0.839041095890411,
+   "f1": 0.8734402852049911,
+   "pr_auc": 0.872286945369577
+  },
+  "L+G+N (+соседи) | Градиентный бустинг": {
+   "precision": 0.8847457627118644,
+   "recall": 0.8938356164383562,
+   "f1": 0.889267461669506,
+   "pr_auc": 0.8711369488275552
+  }
+ },
+ "typology": {
+  "ponzi": {
+   "n (тест)": 10,
+   "recall: Random Forest": 1.0,
+   "recall: правила": 0.9
+  },
+  "scam_collector": {
+   "n (тест)": 49,
+   "recall: Random Forest": 0.98,
+   "recall: правила": 0.571
+  },
+  "peel_chain": {
+   "n (тест)": 90,
+   "recall: Random Forest": 0.844,
+   "recall: правила": 0.544
+  },
+  "layering_cycle": {
+   "n (тест)": 7,
+   "recall: Random Forest": 1.0,
+   "recall: правила": 1.0
+  },
+  "mixer_split": {
+   "n (тест)": 134,
+   "recall: Random Forest": 0.903,
+   "recall: правила": 0.216
+  }
+ },
+ "best_model": "Random Forest",
+ "confusion": [
+  [
+   1808,
+   24
+  ],
+  [
+   47,
+   245
+  ]
+ ],
+ "time_steps": [
+  {
+   "шаг": 36,
+   "n_illicit": 17,
+   "f1": 0.788,
+   "recall": 0.765,
+   "precision": 0.812
+  },
+  {
+   "шаг": 37,
+   "n_illicit": 25,
+   "f1": 0.902,
+   "recall": 0.92,
+   "precision": 0.885
+  },
+  {
+   "шаг": 38,
+   "n_illicit": 51,
+   "f1": 0.971,
+   "recall": 1.0,
+   "precision": 0.944
+  },
+  {
+   "шаг": 39,
+   "n_illicit": 32,
+   "f1": 0.918,
+   "recall": 0.875,
+   "precision": 0.966
+  },
+  {
+   "шаг": 40,
+   "n_illicit": 16,
+   "f1": 0.857,
+   "recall": 0.75,
+   "precision": 1.0
+  },
+  {
+   "шаг": 41,
+   "n_illicit": 14,
+   "f1": 0.8,
+   "recall": 0.714,
+   "precision": 0.909
+  },
+  {
+   "шаг": 42,
+   "n_illicit": 35,
+   "f1": 0.825,
+   "recall": 0.743,
+   "precision": 0.929
+  },
+  {
+   "шаг": 43,
+   "n_illicit": 33,
+   "f1": 0.925,
+   "recall": 0.939,
+   "precision": 0.912
+  },
+  {
+   "шаг": 44,
+   "n_illicit": 21,
+   "f1": 0.865,
+   "recall": 0.762,
+   "precision": 1.0
+  },
+  {
+   "шаг": 45,
+   "n_illicit": 13,
+   "f1": 0.828,
+   "recall": 0.923,
+   "precision": 0.75
+  },
+  {
+   "шаг": 46,
+   "n_illicit": 9,
+   "f1": 0.75,
+   "recall": 0.667,
+   "precision": 0.857
+  },
+  {
+   "шаг": 47,
+   "n_illicit": 7,
+   "f1": 0.727,
+   "recall": 0.571,
+   "precision": 1.0
+  },
+  {
+   "шаг": 49,
+   "n_illicit": 16,
+   "f1": 0.774,
+   "recall": 0.75,
+   "precision": 0.8
+  }
+ ],
+ "top_features": {
+  "nbr_out_out_deg": 0.1039,
+  "nbr_out_cv_out": 0.0817,
+  "paths2_log": 0.0808,
+  "sum_in": 0.0601,
+  "nbr_out_in_deg": 0.0565,
+  "mean_out": 0.049,
+  "max_in": 0.0447,
+  "nbr_in_out_deg": 0.0443,
+  "pagerank_log": 0.0334,
+  "scc_size": 0.0322
+ },
+ "n_features": {
+  "L (локальные)": 19,
+  "L+G (+графовые)": 24,
+  "L+G+N (+соседи)": 34
+ }
+}
